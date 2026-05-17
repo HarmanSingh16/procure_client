@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Portal - Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <h1 class="header-title">Vendor Portal</h1>
+      <div class="header-user">
+        <span id="userEmail" class="user-email"></span>
+        <button id="logoutBtn" class="btn btn-secondary btn-small">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="section">
+      <h2 class="section-title">Analytics Overview</h2>
+      <div id="analyticsLoading" class="loading-message">Loading analytics...</div>
+      <div id="analyticsError" class="error-message hidden"></div>
+
+      <div id="businessInfo" class="business-info hidden">
+        <span id="businessName" class="business-name"></span>
+        <span id="businessStatus" class="status-badge"></span>
+        <span id="planTier" class="plan-badge"></span>
+      </div>
+
+      <div id="analyticsCards" class="cards-grid hidden">
+        <div class="card">
+          <div class="card-label">Read Operations</div>
+          <div id="readOperations" class="card-value">0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Write Operations</div>
+          <div id="writeOperations" class="card-value">0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Complex Joins Resolved</div>
+          <div id="complexJoins" class="card-value">0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Aborted Violating Queries</div>
+          <div id="abortedQueries" class="card-value">0</div>
+        </div>
+      </div>
+
+      <div class="timeseries-controls">
+        <label for="rangeSelect">Time Range:</label>
+        <select id="rangeSelect" class="select-control">
+          <option value="24h">Last 24 Hours</option>
+          <option value="7d" selected>Last 7 Days</option>
+          <option value="30d">Last 30 Days</option>
+          <option value="90d">Last 90 Days</option>
+        </select>
+        <button id="refreshTimeseriesBtn" class="btn btn-small">Refresh</button>
+      </div>
+      <div id="timeseriesTableContainer" class="table-container hidden">
+        <table id="timeseriesTable" class="data-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Read Ops</th>
+              <th>Write Ops</th>
+              <th>Complex Joins</th>
+              <th>Aborted</th>
+            </tr>
+          </thead>
+          <tbody id="timeseriesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Pending API Key Requests</h2>
+      <div id="pendingLoading" class="loading-message">Loading requests...</div>
+      <div id="pendingError" class="error-message hidden"></div>
+      <div id="pendingEmpty" class="empty-message hidden">No pending requests.</div>
+      <div id="pendingList" class="api-keys-list"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Active API Keys</h2>
+      <div id="activeLoading" class="loading-message">Loading keys...</div>
+      <div id="activeError" class="error-message hidden"></div>
+      <div id="activeEmpty" class="empty-message hidden">No active keys.</div>
+      <div id="activeList" class="api-keys-list"></div>
+    </section>
+  </main>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/analytics.js"></script>
+  <script src="/js/apiKeys.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
